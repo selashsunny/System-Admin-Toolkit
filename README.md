@@ -1,144 +1,182 @@
+<div align="center">
+
 # 🛠️ SysAdmin Toolkit
 
-> A practical collection of **Linux and Windows** scripts, commands, notes, troubleshooting guides and hands-on labs for **system administration, networking, security and automation**, from first-day beginner to seasoned pro.
+**A practical collection of Linux & Windows scripts, commands, notes, troubleshooting guides and hands-on labs
+for system administration, networking, security and automation.**
 
-![License](https://img.shields.io/badge/license-MIT-blue.svg)
-![Shell](https://img.shields.io/badge/shell-bash-green.svg)
-![PowerShell](https://img.shields.io/badge/PowerShell-5.1%2B%20%7C%207-blue.svg)
-![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)
+*From absolute beginner to seasoned pro.*
 
----
+![Linux](https://img.shields.io/badge/Linux-Bash-FCC624?logo=linux&logoColor=black)
+![Windows](https://img.shields.io/badge/Windows-PowerShell-0078D6?logo=windows&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Containers-2496ED?logo=docker&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-green)
+![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)
 
-## 📚 Table of Contents
-
-| # | Topic | What you will find |
-|---|-------|--------------------|
-| 01 | [🐧 Linux Administration](01-linux-administration/) | Boot process, filesystem hierarchy, essential commands, system info script |
-| 02 | [💻 Bash & Shell Scripting](02-bash-scripting/) | Syntax, safe-script template, functions, arrays, traps, examples |
-| 03 | [🌐 Networking](03-networking/) | IP, DNS, routing, firewall basics, `ss`, `tcpdump`, diagnostic scripts |
-| 04 | [🔐 Linux Security](04-linux-security/) | Hardening checklist, firewall, fail2ban, auditing, audit script |
-| 05 | [📦 Package Management](05-package-management/) | apt, dnf/yum, zypper, pacman, snap, flatpak, repos |
-| 06 | [⚙️ Services & Processes](06-services-processes/) | systemd, journalctl, signals, `top`, `nice`, service watchdog |
-| 07 | [💾 Storage & Filesystems](07-storage-filesystems/) | Partitions, ext4/xfs, LVM, RAID, mount, fstab, disk report |
-| 08 | [👤 Users & Permissions](08-users-permissions/) | Users, groups, chmod/chown, ACLs, sudo, user audit |
-| 09 | [🔑 SSH & Remote Admin](09-ssh-remote-admin/) | Keys, config, tunnels, hardened `sshd_config`, `scp`/`rsync` |
-| 10 | [🐳 Docker & Containers](10-docker-containers/) | Images, volumes, networks, Compose, cleanup, best practices |
-| 11 | [🔧 Troubleshooting](11-troubleshooting/) | Systematic method, CPU/RAM/disk/network playbooks, diagnostics collector |
-| 12 | [🤖 Automation](12-automation/) | cron, systemd timers, backups, Ansible, CI ideas |
-| 13 | [🧪 Practical Labs](13-practical-labs/) | 20 hands-on labs: beginner, intermediate, advanced |
-| 14 | [🪟 Windows Administration](14-windows/) | PowerShell scripts, CMD, AD, networking, security, event logs |
-| 15 | [📈 Monitoring & Logging](15-monitoring-logging/) | rsyslog, journald, logrotate, Prometheus/Grafana, SNMP |
-| 16 | [🌍 Web Servers](16-web-servers/) | nginx, Apache, TLS with Let's Encrypt, reverse proxy |
-| 17 | [🧰 Extras](17-extras/) | Git, performance tuning, databases, interview questions, cheat sheets |
-
-Also see **[docs/LEARNING-PATH.md](docs/LEARNING-PATH.md)** for a beginner-to-pro roadmap and **[docs/CHEATSHEET.md](docs/CHEATSHEET.md)** for a one-page command reference.
+</div>
 
 ---
 
-## 🚀 Quick Start: one launcher for everything
+## 📖 Table of Contents
+- [About](#-about)
+- [One-command launcher](#%EF%B8%8F-one-command-launcher-recommended)
+- [Quick start](#-quick-start)
+- [Repository structure](#-repository-structure)
+- [Topics covered](#-topics-covered)
+- [Learning path](#-learning-path)
+- [Hands-on labs](#-hands-on-labs)
+- [Cheat sheets](#-cheat-sheets)
+- [Safety notes](#%EF%B8%8F-safety-notes)
+- [Contributing](#-contributing)
+- [License](#-license)
 
-`toolkit.sh` is a single menu that finds and runs **every script in this repo**, opens all notes and labs, searches the repo and saves system reports. No need to remember paths or commands.
+## 🎯 About
+This repository is a working admin's notebook turned into a toolkit:
 
+- **Notes** - concise "what it is → command → example → gotcha" explanations
+- **Scripts** - tested, commented, safe-by-default Bash and PowerShell scripts
+- **Troubleshooting guides** - symptom → evidence → cause → fix
+- **Labs** - break/fix and build exercises you can run in a VM
+- **Cheat sheets** - Linux, Windows↔Linux mapping, ports, Git
+
+It is designed for **students, help-desk staff, junior sysadmins, DevOps/SRE engineers, and anyone preparing for RHCSA / LPIC / Linux+ / Microsoft admin exams**.
+
+## 🖥️ One-command launcher (recommended)
+Everything in this repo is reachable from a single menu - no need to remember paths.
+
+| Your system | Start it with |
+|-------------|---------------|
+| 🐧 Linux / WSL | `./toolkit.sh` |
+| 🪟 Windows | double-click **`toolkit.bat`** (needs [Git for Windows](https://git-scm.com): `winget install Git.Git`) |
+
+```text
+Main menu
+   1) Linux toolkit    - 14 topics: notes + Bash scripts
+   2) Windows toolkit  - 12 topics: notes + PowerShell scripts
+   3) Quick actions    - health, network, security, disk checks
+   4) Hands-on labs    5) Cheat sheets    6) Learning path & docs
+   7) Search the whole repo    8) Platform info    9) Update    10) Help
+```
+- **Auto-detects your OS** and only offers to run what works there (Bash on Linux/WSL, PowerShell on Windows); everything else is still readable.
+- Shows what a script does, then the exact command, then asks **before running**.
+- Offers `sudo` for scripts that need root, and `-WhatIf` previews for PowerShell scripts that support it.
+- Logs every run to `~/.sysadmin-toolkit.log`.
+- For admin-only Windows scripts: right-click `toolkit.bat` → *Run as administrator*.
+
+## 🚀 Quick start
 ```bash
 git clone https://github.com/<your-username>/sysadmin-toolkit.git
 cd sysadmin-toolkit
-chmod +x toolkit.sh
-./toolkit.sh              # Linux / macOS / WSL   (use: sudo ./toolkit.sh for full audits)
+
+# Easiest: use the interactive launcher
+chmod +x toolkit.sh && ./toolkit.sh
+
+# Or run a script directly: read it first, then run
+less linux/01-system-administration/scripts/system-info.sh
+chmod +x linux/01-system-administration/scripts/*.sh
+./linux/01-system-administration/scripts/system-info.sh
 ```
-
-**Windows:** double-click **`toolkit.cmd`** (needs [Git for Windows](https://git-scm.com/download/win) or WSL), or run `./toolkit.sh` in Git Bash. Right-click → *Run as administrator* for admin-level checks.
-
+```powershell
+# Windows (PowerShell)
+git clone https://github.com/<your-username>/sysadmin-toolkit.git
+cd sysadmin-toolkit
+Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
+.\windows\01-system-administration\scripts\System-Info.ps1
 ```
- 1) Run a Linux / Bash script            (23 scripts)
- 2) Run a Windows / PowerShell script    (10 scripts)
- 3) One-click system report              (saved in reports/)
- 4) Read notes & guides
- 5) Hands-on labs                        (20 labs, beginner to pro)
- 6) Quick reference                      (cheat sheet, one-liners, glossary)
- 7) Search the whole repo
- 8) History & saved reports
- 9) Setup help                           (tools check, Windows tips)
-```
+> 💡 **Tip:** use a VM, WSL2, or Docker for experiments - see [labs/README.md](labs/README.md#lab-environment-options).
 
-What makes it friendly:
-- **Auto-discovers scripts**: add a new script to any topic folder and it appears in the menu with its description.
-- **Safety labels**: `read-only`, `writes` or `CHANGES`. Anything that changes the system asks for confirmation, and a **Safe preview** (`--dry-run` / `-WhatIf`) is offered whenever the script supports it.
-- **Handles privileges**: offers `sudo` on Linux and an Administrator window on Windows when a script needs it.
-- **Works across systems**: on Windows, Linux scripts can run inside WSL and PowerShell scripts run natively; on Linux, `.ps1` files run only if `pwsh` is installed.
-- **Everything you run is logged** in `~/.sysadmin-toolkit/history.log`.
-
-Command-line mode (no menu), handy for automation:
-```bash
-./toolkit.sh list                      # every script, mode and description
-./toolkit.sh run disk-report -t 80     # run one script by name
-./toolkit.sh run Security-Audit        # Windows script (Linux names are lowercase, Windows names are Verb-Noun)
-./toolkit.sh report                    # full report into ./reports/
-```
-
-You can still run any script directly, for example `./01-linux-administration/scripts/system-info.sh` or `.\14-windows\scripts\System-Info.ps1`.
-
----
-
-## 🗺️ Repository Layout
-
-```
+## 🗂️ Repository structure
+```text
 sysadmin-toolkit/
 ├── README.md
-├── toolkit.sh               # ⭐ interactive launcher (Linux/macOS/WSL/Git Bash)
-├── toolkit.cmd              # double-click launcher for Windows
-├── docs/                    # Learning path, cheat sheet
-├── 01-linux-administration/ # notes + scripts/
-├── 02-bash-scripting/       # notes + examples/
-├── 03-networking/
-├── 04-linux-security/
-├── 05-package-management/
-├── 06-services-processes/
-├── 07-storage-filesystems/
-├── 08-users-permissions/
-├── 09-ssh-remote-admin/
-├── 10-docker-containers/
-├── 11-troubleshooting/
-├── 12-automation/           # cron, systemd, ansible, scripts
-├── 13-practical-labs/
-├── 14-windows/              # scripts/ + notes/
-├── 15-monitoring-logging/
-├── 16-web-servers/
-└── 17-extras/
+├── toolkit.sh                  # interactive launcher (Linux / WSL / Git Bash)
+├── toolkit.bat                 # double-click launcher for Windows
+├── LICENSE
+├── CONTRIBUTING.md
+├── linux/                      # 14 topic folders (notes + scripts)
+│   ├── 01-system-administration/
+│   ├── 02-bash-scripting/
+│   ├── 03-networking/
+│   ├── 04-security/
+│   ├── 05-package-management/
+│   ├── 06-services-processes/
+│   ├── 07-storage-filesystems/
+│   ├── 08-users-permissions/
+│   ├── 09-ssh-remote-admin/
+│   ├── 10-docker-containers/
+│   ├── 11-troubleshooting/
+│   ├── 12-automation/
+│   ├── 13-logging-monitoring/
+│   └── 14-web-servers/
+├── windows/                    # 12 topic folders (notes + PowerShell)
+├── labs/                       # 14 hands-on labs (beginner → capstone)
+├── cheatsheets/
+├── templates/                  # Bash & PowerShell script templates
+└── docs/                       # learning path, style guide, incident template
 ```
 
-Every topic folder has its own `README.md` with concepts, commands and examples. Folders with a `scripts/` directory contain ready-to-run tools.
+## 📚 Topics covered
 
----
+| Topic | 🐧 Linux | 🪟 Windows |
+|-------|---------|-----------|
+| System administration | [01](linux/01-system-administration/) | [01](windows/01-system-administration/) |
+| Shell scripting | [Bash](linux/02-bash-scripting/) | [PowerShell](windows/02-powershell-scripting/) |
+| Networking | [03](linux/03-networking/) | [03](windows/03-networking/) |
+| Security & hardening | [04](linux/04-security/) | [04](windows/04-security/) |
+| Package management | [05](linux/05-package-management/) | [05](windows/05-package-management/) |
+| Services & processes | [06](linux/06-services-processes/) | [06](windows/06-services-processes/) |
+| Storage & filesystems | [07](linux/07-storage-filesystems/) | [07](windows/07-storage-filesystems/) |
+| Users & permissions | [08](linux/08-users-permissions/) | [08](windows/08-users-permissions/) |
+| SSH & remote administration | [09](linux/09-ssh-remote-admin/) | [09](windows/09-remote-admin/) |
+| Docker & containers | [10](linux/10-docker-containers/) | - (see Docker section; works on Windows too) |
+| Troubleshooting | [11](linux/11-troubleshooting/) | [10](windows/10-troubleshooting/) |
+| Automation | [12](linux/12-automation/) | [11](windows/11-automation/) |
+| Logging & monitoring | [13](linux/13-logging-monitoring/) | [12](windows/12-logging-monitoring/) |
+| Web servers, TLS, databases | [14](linux/14-web-servers/) | - |
 
-## 🎯 Who Is This For?
+### ⭐ Featured scripts
+| Script | What it does |
+|--------|--------------|
+| [`health-check.sh`](linux/01-system-administration/scripts/health-check.sh) / [`Health-Check.ps1`](windows/01-system-administration/scripts/Health-Check.ps1) | CPU, RAM, disk, service thresholds |
+| [`net-diagnose.sh`](linux/03-networking/scripts/net-diagnose.sh) / [`Net-Diagnose.ps1`](windows/03-networking/scripts/Net-Diagnose.ps1) | Layered network diagnosis |
+| [`security-audit.sh`](linux/04-security/scripts/security-audit.sh) / [`Security-Audit.ps1`](windows/04-security/scripts/Security-Audit.ps1) | Read-only security review |
+| [`backup-rsync.sh`](linux/07-storage-filesystems/scripts/backup-rsync.sh) / [`Backup-Robocopy.ps1`](windows/07-storage-filesystems/scripts/Backup-Robocopy.ps1) | Snapshot / mirror backups |
+| [`new-server-setup.sh`](linux/12-automation/scripts/new-server-setup.sh) / [`New-Workstation-Setup.ps1`](windows/11-automation/scripts/New-Workstation-Setup.ps1) | Baseline setup |
+| [`collect-diagnostics.sh`](linux/11-troubleshooting/scripts/collect-diagnostics.sh) / [`Collect-Diagnostics.ps1`](windows/10-troubleshooting/scripts/Collect-Diagnostics.ps1) | Bundle logs for support |
+| [`cert-expiry-check.sh`](linux/14-web-servers/scripts/cert-expiry-check.sh) | TLS certificate expiry monitor |
 
-| Level | Start here |
-|-------|-----------|
-| 🌱 **Beginner** | `docs/LEARNING-PATH.md` → 01 → 02 → 08 → 13 (Labs 1-6) |
-| 🌿 **Intermediate** | 03 → 06 → 07 → 09 → 11 → 13 (Labs 7-14) |
-| 🌳 **Advanced / Pro** | 04 → 10 → 12 → 15 → 16 → 13 (Labs 15-20) |
-| 🪟 **Windows admins** | `14-windows/` |
+## 🗺️ Learning path
+New here? Follow the [**Noob → Pro roadmap**](docs/learning-path.md):
 
----
+1. 🟢 **Foundations** - commands, users, packages
+2. 🟢 **Scripting & services**
+3. 🟡 **Networking, storage, SSH**
+4. 🟡 **Automation, Docker, web, logging**
+5. 🔴 **Security, troubleshooting, fleet management, capstone**
 
-## ⚠️ Safety Notes
+## 🧪 Hands-on labs
+Fourteen labs in [`labs/`](labs/) - including **break & fix** troubleshooting challenges, LVM, SSH hardening, Docker stacks, Ansible, a PowerShell admin lab and a **capstone** project.
 
-- Scripts are written to be **read-only by default**. Anything that changes the system supports `--dry-run` or asks for confirmation, and says so in its header.
-- **Always read a script before running it**, especially with `sudo`.
-- Test in a **VM or lab** first (VirtualBox, VMware, Multipass, WSL2, or a cloud free tier).
-- Tested on Ubuntu/Debian and RHEL-family distros. Windows scripts target PowerShell 5.1+ and PowerShell 7.
-- Use only on systems you own or are authorised to administer.
+## 📋 Cheat sheets
+- [Linux commands](cheatsheets/linux-commands.md)
+- [Windows ↔ Linux command map](cheatsheets/windows-vs-linux.md)
+- [Ports & protocols](cheatsheets/networking-ports.md)
+- [Git for admins](cheatsheets/git-for-admins.md)
 
----
+## ⚠️ Safety notes
+- **Read every script before running it.** Understand what it changes.
+- Test in a **VM or lab first**; take snapshots/backups.
+- Scripts marked *READ-ONLY* only report; others ask for confirmation or support dry-run (`-WhatIf`, `--apply`).
+- Commands that **erase data** (partitioning, `mkfs`, `rm -rf`, `Format-Volume`) are flagged with ⚠️.
+- Only scan or test systems **you own or have written permission** to assess.
+- Never commit passwords, keys or real company data.
 
 ## 🤝 Contributing
-
-Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for script style, naming and the pull request checklist.
+Contributions are welcome! Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [script style guide](docs/script-style-guide.md).
+Ideas: more distro-specific notes (Rocky/Arch), Kubernetes, Terraform, Active Directory, Windows Server roles, more labs.
 
 ## 📄 License
-
-[MIT](LICENSE). Free to use, modify and share.
+Released under the [MIT License](LICENSE). Use at your own risk.
 
 ---
-
-⭐ If this helps you, star the repo and share it with a fellow admin.
+<div align="center">⭐ If this helped you, please star the repo and share it!</div>
