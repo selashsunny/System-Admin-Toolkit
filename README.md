@@ -86,33 +86,81 @@ Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
 > 💡 **Tip:** use a VM, WSL2, or Docker for experiments - see [labs/README.md](labs/README.md#lab-environment-options).
 
 ## 🗂️ Repository structure
+Every topic folder contains a `README.md` (notes + commands) and a `scripts/` folder (ready-to-run scripts and configs).
+
 ```text
 sysadmin-toolkit/
 ├── README.md
-├── toolkit.sh                  # interactive launcher (Linux / WSL / Git Bash)
-├── toolkit.bat                 # double-click launcher for Windows
+├── toolkit.sh                          # interactive launcher (Linux / WSL / Git Bash)
+├── toolkit.bat                         # double-click launcher for Windows
 ├── LICENSE
 ├── CONTRIBUTING.md
-├── linux/                      # 14 topic folders (notes + scripts)
-│   ├── 01-system-administration/
-│   ├── 02-bash-scripting/
-│   ├── 03-networking/
-│   ├── 04-security/
-│   ├── 05-package-management/
-│   ├── 06-services-processes/
-│   ├── 07-storage-filesystems/
-│   ├── 08-users-permissions/
-│   ├── 09-ssh-remote-admin/
-│   ├── 10-docker-containers/
-│   ├── 11-troubleshooting/
-│   ├── 12-automation/
-│   ├── 13-logging-monitoring/
-│   └── 14-web-servers/
-├── windows/                    # 12 topic folders (notes + PowerShell)
-├── labs/                       # 14 hands-on labs (beginner → capstone)
-├── cheatsheets/
-├── templates/                  # Bash & PowerShell script templates
-└── docs/                       # learning path, style guide, incident template
+├── .gitignore
+├── .gitattributes
+│
+├── linux/                              # 🐧 14 topics  (Bash)
+│   ├── README.md
+│   ├── 01-system-administration/       #   commands, FHS, boot, health check
+│   ├── 02-bash-scripting/              #   syntax, loops, functions, examples
+│   ├── 03-networking/                  #   ip, ss, DNS, firewall, tcpdump
+│   ├── 04-security/                    #   hardening, fail2ban, auditing, sysctl
+│   ├── 05-package-management/          #   apt / dnf / pacman / zypper
+│   ├── 06-services-processes/          #   systemd, signals, cgroups
+│   ├── 07-storage-filesystems/         #   LVM, RAID, fstab, backups
+│   ├── 08-users-permissions/           #   chmod, ACLs, sudo
+│   ├── 09-ssh-remote-admin/            #   keys, tunnels, hardening
+│   ├── 10-docker-containers/           #   images, Compose, security
+│   ├── 11-troubleshooting/             #   disk, CPU, memory, network, SSH, boot guides
+│   ├── 12-automation/                  #   cron, systemd timers, Ansible
+│   ├── 13-logging-monitoring/          #   journald, logrotate, monitoring tools
+│   └── 14-web-servers/                 #   Nginx, Apache, certbot, databases
+│
+├── windows/                            # 🪟 12 topics  (PowerShell)
+│   ├── README.md
+│   ├── 01-system-administration/       #   system info, SFC/DISM, features
+│   ├── 02-powershell-scripting/        #   objects, pipeline, functions
+│   ├── 03-networking/                  #   Get-Net*, DNS, firewall, resets
+│   ├── 04-security/                    #   Defender, BitLocker, RDP, auditing
+│   ├── 05-package-management/          #   winget, Chocolatey, updates
+│   ├── 06-services-processes/          #   services, watchdog, Sysinternals
+│   ├── 07-storage-filesystems/         #   disks, NTFS, robocopy
+│   ├── 08-users-permissions/           #   local/AD users, icacls
+│   ├── 09-remote-admin/                #   WinRM, OpenSSH, RDP
+│   ├── 10-troubleshooting/             #   event IDs, repair, common fixes
+│   ├── 11-automation/                  #   Task Scheduler, DSC, backups
+│   └── 12-logging-monitoring/          #   event logs, perf counters, SIEM
+│
+├── labs/                               # 🧪 14 hands-on labs
+│   ├── README.md                       #   lab environments + index
+│   ├── lab-01-linux-first-steps.md             🟢 beginner
+│   ├── lab-02-users-permissions.md             🟢
+│   ├── lab-03-packages-services.md             🟢
+│   ├── lab-04-bash-scripting.md                🟢
+│   ├── lab-05-ssh-hardening.md                 🟡 intermediate
+│   ├── lab-06-networking-firewall.md           🟡
+│   ├── lab-07-lvm-storage.md                   🟡
+│   ├── lab-08-automation.md                    🟡
+│   ├── lab-09-docker-stack.md                  🟡
+│   ├── lab-10-windows-powershell.md            🟡
+│   ├── lab-11-troubleshooting-challenges.md    🔴 advanced
+│   ├── lab-12-security-audit.md                🔴
+│   ├── lab-13-ansible.md                       🔴
+│   └── lab-14-capstone.md                      🏁 capstone project
+│
+├── cheatsheets/                        # 📋 quick references
+│   ├── linux-commands.md
+│   ├── windows-vs-linux.md
+│   ├── networking-ports.md
+│   └── git-for-admins.md
+│
+├── templates/                          # 📝 script starters
+│   ├── script-template.sh
+│   └── script-template.ps1
+│
+└── docs/                               # 📖 guides
+    ├── learning-path.md                #   noob → pro roadmap
+    ├── script-style-guide.md
+    └── incident-report-template.md
 ```
 
 ## 📚 Topics covered
