@@ -1,0 +1,40 @@
+# Web app + database + reverse proxy
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://app:${DB_PASSWORD}@db:5432/app
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [backend]
+
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: app
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks: [backend]
+
+  proxy:
+    image: nginx:stable
+    restart: unless-stopped
+    ports: ["80:80"]
+    depends_on: [app]
+    networks: [backend]
+
+volumes:
+  dbdata:
+networks:
+  backend:
+# Put DB_PASSWORD in a local .env file (never commit it).

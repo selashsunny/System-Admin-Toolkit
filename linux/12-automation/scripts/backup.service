@@ -1,0 +1,6 @@
+[Unit]
+Description=Nightly backup job
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/backup-with-rotation.sh /etc /srv/backups

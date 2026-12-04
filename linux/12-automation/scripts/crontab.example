@@ -1,0 +1,9 @@
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
+MAILTO=admin@example.com
+
+# m h dom mon dow  command
+30 2 * * *   flock -n /tmp/backup.lock /usr/local/bin/backup-with-rotation.sh /etc /srv/backups >> /var/log/backup.log 2>&1
+*/5 * * * *  /usr/local/bin/service-watchdog.sh nginx
+0 6 * * 1    /usr/local/bin/update-system.sh >> /var/log/update.log 2>&1
+@reboot      /usr/local/bin/on-boot.sh

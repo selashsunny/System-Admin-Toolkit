@@ -1,0 +1,19 @@
+# ~/.ssh/config
+Host *
+    ServerAliveInterval 60
+    ServerAliveCountMax 3
+    AddKeysToAgent yes
+
+Host web1
+    HostName 10.0.0.10
+    User deploy
+    Port 2222
+    IdentityFile ~/.ssh/id_ed25519
+
+Host internal-*
+    ProxyJump bastion
+    User admin
+
+Host bastion
+    HostName bastion.example.com
+    User jump
