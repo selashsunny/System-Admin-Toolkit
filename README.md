@@ -42,8 +42,8 @@ It is designed for **students, help-desk staff, junior sysadmins, DevOps/SRE eng
 
 ## 🚀 Quick start
 ```bash
-git clone https://github.com/<your-username>/sysadmin-toolkit.git
-cd sysadmin-toolkit
+git clone https://github.com/selashsunny/System-Admin-Toolkit.git
+cd System-Admin-Toolkit
 
 # Linux: read, then run a script
 less linux/01-system-administration/scripts/system-info.sh
@@ -52,8 +52,8 @@ chmod +x linux/01-system-administration/scripts/*.sh
 ```
 ```powershell
 # Windows (PowerShell)
-git clone https://github.com/<your-username>/sysadmin-toolkit.git
-cd sysadmin-toolkit
+git clone https://github.com/selashsunny/System-Admin-Toolkit.git
+cd System-Admin-Toolkit
 Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
 .\windows\01-system-administration\scripts\System-Info.ps1
 ```
