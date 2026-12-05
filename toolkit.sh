@@ -85,9 +85,9 @@ is_root() { [[ ${EUID:-1} -eq 0 ]]; }
 # ---------- UI helpers ----------
 banner() {
     clear 2>/dev/null || printf '\n\n'
-    printf '%s==============================================================%s\n' "$B$CYN" "$RST"
-    printf '%s   SysAdmin Toolkit  v%s%s\n' "$B$CYN" "$VERSION" "$RST"
-    printf '%s==============================================================%s\n' "$B$CYN" "$RST"
+    printf '%s========================================================================%s\n' "$B$CYN" "$RST"
+    printf '%s   SysAdmin Toolkit By Selash Sunny v%s%s\n' "$B$CYN" "$VERSION" "$RST"
+    printf '%s========================================================================%s\n' "$B$CYN" "$RST"
     printf ' %sPlatform:%s %s   %sPowerShell:%s %s   %sPrivileged:%s %s\n' \
         "$B" "$RST" "$(platform_label)" "$B" "$RST" "${PS_BIN:-n/a}" "$B" "$RST" "$(is_root && echo yes || echo no)"
 }
